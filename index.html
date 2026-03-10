@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sostenibilidad Productiva | Neo-Ukiyo-e</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* PALETA DE COLORES (Cero Negro) */
+        :root {
+            --bg-main: #E8F4F8; /* Fondo Cian/Menta claro */
+            --card-bg: #FFFFFF; /* Blanco puro */
+            --deep-blue: #1A237E; /* Azul Índigo Profundo */
+            --neon-red: #FF3366; /* Rojo/Rosa vibrante */
+            --electric-yellow: #FFEA00; /* Amarillo eléctrico */
+            --border-heavy: 4px solid var(--deep-blue);
+            --shadow-hard: 8px 8px 0px var(--deep-blue);
+            --shadow-hover: 12px 12px 0px var(--neon-red);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            /* Patrón de cuadrícula sutil en color azul profundo */
+            background-image: 
+                linear-gradient(rgba(26, 35, 126, 0.05) 2px, transparent 2px),
+                linear-gradient(90deg, rgba(26, 35, 126, 0.05) 2px, transparent 2px);
+            background-size: 40px 40px;
+            color: var(--deep-blue);
+            font-family: 'Space Grotesk', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .maximalist-font {
+            font-family: 'Archivo Black', sans-serif;
+            text-transform: uppercase;
+        }
+
+        /* --- SECCIONES A PANTALLA COMPLETA (100VH) --- */
+        .full-screen-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 4rem 2rem;
+            position: relative;
+        }
+
+        /* LÍNEA SEPARADORA (Discontinua para que NO parezca un scrollbar) */
+        .full-screen-section::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 25%; /* Ocupa solo una porción del ancho */
+            max-width: 300px;
+            height: 0;
+            border-bottom: 6px dashed var(--deep-blue);
+            opacity: 0.3;
+        }
+
+        /* Quitar la línea en la portada y conclusiones */
+        #inicio::after, #conclusiones::after {
+            display: none;
+        }
+
+        /* --- 1. PORTADA (HERO) --- */
+        #inicio {
+            background: linear-gradient(135deg, var(--bg-main) 0%, rgba(255,234,0,0.3) 100%);
+        }
+
+        .hero-title {
+            font-size: clamp(3.5rem, 12vw, 9rem);
+            line-height: 0.9;
+            color: var(--card-bg);
+            -webkit-text-stroke: 3px var(--deep-blue);
+            text-shadow: 6px 6px 0px var(--neon-red);
+            letter-spacing: -2px;
+            margin-bottom: 2rem;
+            text-align: center;
+            transform: rotate(-2deg);
+        }
+
+        .hero-title span {
+            color: var(--neon-red);
+            -webkit-text-stroke: 3px var(--deep-blue);
+            text-shadow: 6px 6px 0px var(--deep-blue);
+            display: block;
+        }
+
+        .scroll-down {
+            margin-top: 2rem;
+            text-decoration: none;
+            color: var(--deep-blue);
+            background-color: var(--electric-yellow);
+            padding: 1rem 3rem;
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 1.3rem;
+            border: var(--border-heavy);
+            border-radius: 50px;
+            box-shadow: var(--shadow-hard);
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .scroll-down:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: var(--shadow-hover);
+            background-color: var(--neon-red);
+            color: var(--card-bg);
+            border-color: var(--deep-blue);
+        }
+
+        /* --- MARQUESINA ANIMADA --- */
+        .marquee-container {
+            width: 100vw;
+            background-color: var(--neon-red);
+            color: var(--card-bg);
+            border-top: var(--border-heavy);
+            border-bottom: var(--border-heavy);
+            overflow: hidden;
+            white-space: nowrap;
+            padding: 1rem 0;
+            display: flex;
+        }
+
+        .marquee-text {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 2rem;
+            display: inline-block;
+            animation: marquee 15s linear infinite;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* --- INTRODUCCIÓN E ÍNDICE --- */
+        .intro-box {
+            background-color: var(--card-bg);
+            padding: 3rem;
+            border: var(--border-heavy);
+            border-radius: 16px;
+            box-shadow: var(--shadow-hard);
+            font-size: 1.5rem;
+            font-weight: 600;
+            text-align: center;
+            max-width: 900px;
+            transform: rotate(1deg);
+        }
+
+        .index-title {
+            font-size: 3.5rem;
+            margin-bottom: 3rem;
+            color: var(--neon-red);
+            text-shadow: 4px 4px 0px var(--deep-blue);
+            text-align: center;
+        }
+
+        /* ÍNDICE CENTRADO AUTOMÁTICO - TAMAÑO ORIGINAL RESTAURADO */
+        .index-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center; /* Centra los últimos elementos */
+            gap: 1.5rem;
+            max-width: 1000px; /* Vuelve a ser 1000px como en el diseño original */
+            width: 100%;
+        }
+
+        .index-link {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--deep-blue);
+            background-color: var(--card-bg);
+            padding: 1rem;
+            border: 3px solid var(--deep-blue);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0px var(--deep-blue);
+            transition: all 0.2s ease;
+            font-weight: 700;
+            
+            /* Comportamiento Flex: crecer si es necesario, pero respetando un máximo */
+            flex: 1 1 300px;
+            max-width: calc(33.333% - 1rem); /* Fuerzo exactamente 3 columnas como máximo */
+        }
+
+        /* Comportamiento para imitar el "auto-fit" del Grid anterior */
+        @media (max-width: 980px) {
+            .index-link {
+                max-width: calc(50% - 0.75rem); /* Pasa a 2 columnas */
+            }
+        }
+
+        @media (max-width: 650px) {
+            .index-link {
+                max-width: 100%; /* Pasa a 1 columna en móviles */
+            }
+        }
+
+        .index-link span.num {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 1.5rem;
+            color: var(--card-bg);
+            background-color: var(--deep-blue);
+            padding: 0.2rem 0.6rem;
+            margin-right: 1rem;
+            border-radius: 8px;
+        }
+
+        .index-link:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 6px 6px 0px var(--electric-yellow);
+            background-color: var(--deep-blue);
+            color: var(--card-bg);
+        }
+
+        .index-link:hover span.num {
+            background-color: var(--neon-red);
+        }
+
+        /* --- CONTENIDO / TARJETAS --- */
+        .card {
+            background-color: var(--card-bg);
+            padding: 4rem;
+            border: var(--border-heavy);
+            border-radius: 20px;
+            box-shadow: 12px 12px 0px rgba(26, 35, 126, 0.15);
+            max-width: 900px;
+            width: 100%;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 12px 12px 0px var(--deep-blue);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px dashed var(--deep-blue);
+        }
+
+        .card-number {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 3.5rem;
+            color: var(--card-bg);
+            background-color: var(--neon-red);
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 3px solid var(--deep-blue);
+            margin-right: 1.5rem;
+            line-height: 1;
+            box-shadow: 4px 4px 0px var(--deep-blue);
+        }
+
+        .card h2 {
+            font-size: 2.5rem;
+            color: var(--deep-blue);
+            line-height: 1.2;
+        }
+
+        .card p {
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            color: #2C3E50;
+        }
+
+        .card ul {
+            list-style: none;
+            margin: 1.5rem 0;
+            font-size: 1.3rem;
+        }
+
+        .card ul li {
+            position: relative;
+            padding-left: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            color: var(--deep-blue);
+        }
+
+        .card ul li::before {
+            content: '✦'; 
+            position: absolute;
+            left: 0;
+            color: var(--neon-red);
+            font-size: 1.6rem;
+            top: -4px;
+            font-weight: bold;
+        }
+
+        /* --- CONCLUSIONES --- */
+        #conclusiones {
+            background-color: transparent;
+        }
+
+        .conclusions-title {
+            font-size: 4rem;
+            color: var(--electric-yellow);
+            text-shadow: 4px 4px 0px var(--deep-blue);
+            -webkit-text-stroke: 2px var(--deep-blue);
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .conclusions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1100px;
+            width: 100%;
+        }
+
+        .conclusion-card {
+            background-color: var(--deep-blue);
+            color: var(--card-bg);
+            padding: 3rem 2rem;
+            border: 4px solid var(--neon-red);
+            border-radius: 16px;
+            box-shadow: 8px 8px 0px var(--neon-red);
+            transition: transform 0.3s ease;
+        }
+
+        .conclusion-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 12px 12px 0px var(--electric-yellow);
+            border-color: var(--electric-yellow);
+        }
+
+        .conclusion-card h3 {
+            font-size: 2rem;
+            color: var(--electric-yellow);
+            margin-bottom: 1rem;
+        }
+
+        .conclusion-card p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+
+        /* --- PIE DE PÁGINA --- */
+        .site-footer {
+            background: linear-gradient(180deg, rgba(232, 244, 248, 0) 0%, rgba(26, 35, 126, 0.15) 100%);
+            color: var(--deep-blue);
+            text-align: center;
+            padding: 10rem 2rem 4rem 2rem; 
+        }
+
+        .site-footer p {
+            font-size: 1.2rem;
+            font-weight: 600;
+            font-family: 'Space Grotesk', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .site-footer span {
+            color: var(--neon-red);
+        }
+
+        /* --- BOTÓN FLOTANTE AL ÍNDICE --- */
+        .floating-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--card-bg);
+            color: var(--deep-blue);
+            text-decoration: none;
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 1.1rem;
+            padding: 0.8rem 1.5rem;
+            border-radius: 12px;
+            border: 3px solid var(--deep-blue);
+            box-shadow: 6px 6px 0px var(--deep-blue);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+        }
+
+        .floating-btn.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .floating-btn:hover {
+            background-color: var(--deep-blue);
+            color: var(--card-bg);
+            transform: translateY(-5px);
+            box-shadow: 8px 8px 0px var(--electric-yellow);
+            border-color: var(--electric-yellow);
+        }
+
+        /* Responsividad */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 3rem; }
+            .card { padding: 2rem; }
+            .card h2 { font-size: 1.8rem; }
+            .conclusions-title { font-size: 2.8rem; }
+            .site-footer { padding-top: 6rem; }
+            .floating-btn { bottom: 20px; right: 20px; font-size: 0.9rem; padding: 0.8rem 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="full-screen-section" id="inicio">
+        <h1 class="hero-title">
+            INDUSTRIA <span>SOSTENIBLE</span>
+        </h1>
+        <a href="#intro" class="scroll-down">
+            COMENZAR ↓
+        </a>
+    </header>
+
+    <div class="marquee-container">
+        <div class="marquee-text">
+            SISTEMAS DE GESTIÓN AMBIENTAL ✦ INNOVACIÓN VERDE ✦ NORMATIVA ISO 14001 ✦ EFICIENCIA ENERGÉTICA ✦ ECONOMÍA CIRCULAR ✦ TECNOLOGÍA LIMPIA ✦ SISTEMAS DE GESTIÓN AMBIENTAL ✦ INNOVACIÓN VERDE ✦ NORMATIVA ISO 14001 ✦ EFICIENCIA ENERGÉTICA ✦ ECONOMÍA CIRCULAR ✦ TECNOLOGÍA LIMPIA ✦
+        </div>
+    </div>
+
+    <section class="full-screen-section" id="intro">
+        <div class="intro-box">
+            Descubre cómo las empresas pueden crecer cuidando el planeta. Esta guía resume qué son los Sistemas de Gestión Ambiental, las normativas clave y las acciones reales para hacer que la industria y la tecnología sean más responsables.
+        </div>
+    </section>
+
+    <section class="full-screen-section" id="indice">
+        <h2 class="index-title maximalist-font">MAPA DE RUTA</h2>
+        <nav class="index-list">
+            <a href="#item-1" class="index-link"><span class="num">01</span><span class="text">¿Qué es un SGA?</span></a>
+            <a href="#item-2" class="index-link"><span class="num">02</span><span class="text">Objetivo principal</span></a>
+            <a href="#item-3" class="index-link"><span class="num">03</span><span class="text">Metas específicas</span></a>
+            <a href="#item-4" class="index-link"><span class="num">04</span><span class="text">Mejora continua</span></a>
+            <a href="#item-5" class="index-link"><span class="num">05</span><span class="text">La norma ISO 14001</span></a>
+            <a href="#item-6" class="index-link"><span class="num">06</span><span class="text">EMAS vs ISO 14001</span></a>
+            <a href="#item-7" class="index-link"><span class="num">07</span><span class="text">Identificar aspectos</span></a>
+            <a href="#item-8" class="index-link"><span class="num">08</span><span class="text">Ejemplos de impactos</span></a>
+            <a href="#item-9" class="index-link"><span class="num">09</span><span class="text">Ventajas corporativas</span></a>
+            <a href="#item-10" class="index-link"><span class="num">10</span><span class="text">Beneficios ambientales</span></a>
+            <a href="#item-11" class="index-link"><span class="num">11</span><span class="text">El poder del equipo</span></a>
+            <a href="#item-12" class="index-link"><span class="num">12</span><span class="text">Leyes y Normativas</span></a>
+            <a href="#item-13" class="index-link"><span class="num">13</span><span class="text">Prácticas TOP</span></a>
+            <a href="#item-14" class="index-link"><span class="num">14</span><span class="text">Sostenibilidad Web</span></a>
+        </nav>
+    </section>
+
+    <main id="contenido-principal">
+        <section class="full-screen-section" id="item-1">
+            <article class="card">
+                <div class="card-header">
+                    <span class="card-number">01</span>
+                    <h2>¿Qué es un SGA?</h2>
+                </div>
+                <p>Un Sistema de Gestión Ambiental (SGA) es un conjunto de herramientas y procedimientos internos. Ayuda a las organizaciones a controlar y minimizar el impacto que su actividad tiene sobre la naturaleza, asegurando que cumplen la ley y usan sus recursos con inteligencia.</p>
+            </article>
+        </section>
+
+        <section class="full-screen-section" id="item-2">
+            <article class="card">
+                <div class="card-header">
+                    <span class="card-number">02</span>
+                    <h2>Objetivo principal</h2>
+                </div>
+                <p>Su meta fundamental es integrar la ecología dentro del negocio. Un SGA busca que la empresa produzca minimizando el daño al ecosistema, ahorrando recursos naturales y respetando al 100% las leyes medioambientales.</p>
+            </article>
+        </section>
+
+        <section class="full-screen-section" id="item-3">
+            <article class="card">
+                <div class="card-header">
+                    <span class="card-number">03</span>
+                    <h2>Objetivos específicos</h2>
+                </div>
+                <p>De forma directa, un SGA busca alcanzar tres metas claras:</p>
+                <ul>
+                    <li><strong>Frenar el impacto:</strong> Reducir la contaminación y no agotar recursos.</li>
+                    <li><strong>Cumplir la ley:</strong> Evitar multas respetando la legislación.</li>
+                    <li><strong>Ser eficientes:</strong> Gastar menos energía y generar menos basura.</li>
+                </ul>
+            </article>
+        </section>
+
+        <section class="full-screen-section" id="item-4">
+            <article class="card">
+                <div class="card-header">
+                    <span class="card-number">04</span>
+                    <h2>La mejora continua</h2>
+                </div>
+                <p>Un SGA no es un proyecto de un día. Se basa en el ciclo PDCA (Planificar, Hacer, Verificar, Actuar). La empresa debe evaluar constantemente cómo trabaja, buscar fallos y fijarse nuevas metas para ser cada año más verde.</p>
+            </article>
+        </section>
+
+        <section class="full-screen-section" id="item-5">
+            <article class="card">
+                <div class="card-header">
+                    <span class="card-number">05</span>
+                    <h2>La norma ISO 14001</h2>
+                </div>
+                <p>Es el manual internacional más famoso para cuidar el planeta desde la empresa. Define paso a paso los requisitos para crear un SGA válido, permitiendo a las marcas obtener un certificado mundial de compromiso ecológico.</p>
+            </article>
+        </section>
+
+        <section class="full-screen-section" id="item-6">
+            <article class="card">
+                <div class="card-header">
+                    <span class="card-number">06</span>
+                    <h2>EMAS vs ISO 14001</h2>
+                </div>
+                <p>Ambas mejoran el entorno, pero el reglamento europeo EMAS es mucho más exigente. Obliga a someterse a estrictas auditorías externas y a publicar informes ecológicos totalmente transparentes para el público.</p>
+            </article>
+        </section>
+
+        <section class="full-screen-section" id="item-7">
+            <article class="card">
+                <div class="card-header">
+                    <span class="card-number">07</span>
+                    <h2>Identificar aspectos</h2>
+                </div>
+                <p>Es el primer paso obligatorio. Consiste en detectar qué partes del trabajo afectan al entorno. Si una empresa no sabe qué contamina o qué consume en exceso, jamás podrá solucionarlo.</p>
+            </article>
+        </section>
+
+        <section class="full-screen-section" id="item-8">
+            <article class="card">
+                <div class="card-header">
+                    <span class="card-number">08</span>
+                    <h2>Ejemplos de impactos</h2>
+                </div>
+                <p>Todas las empresas interactúan con la naturaleza. Dos ejemplos clásicos:</p>
+                <ul>
+                    <li><strong>Consumo:</strong> Gasto elevado de electricidad o agua.</li>
+                    <li><strong>Desechos:</strong> Producir humos, vertidos químicos o basura electrónica.</li>
+                </ul>
+            </article>
+        </section>
+
+        <section class="full-screen-section" id="item-9">
+            <article class="card">
+                <div class="card-header">
+                    <span class="card-number">09</span>
+                    <h2>Ventajas corporativas</h2>
+                </div>
+                <p>Ser ecológico es un buen negocio. Implantar un SGA trae beneficios directos:</p>
+                <ul>
+                    <li>Evita multas millonarias.</li>
+                    <li>Ahorra dinero en facturas de luz y agua.</li>
+                    <li>Atrae a clientes e inversores al mejorar la imagen pública.</li>
+                </ul>
+            </article>
+        </section>
+
+        <section class="full-screen-section" id="item-10">
+            <article class="card">
+                <div class="card-header">
+                    <span class="card-number">10</span>
+                    <h2>Beneficios ambientales</h2>
+                </div>
+                <p>Los efectos sobre la salud de nuestro planeta son reales y medibles:</p>
+                <ul>
+                    <li>Disminución masiva de la huella de carbono.</li>
+                    <li>Protección de materias primas para que no se agoten.</li>
+                </ul>
+            </article>
+        </section>
+
+        <section class="full-screen-section" id="item-11">
+            <article class="card">
+                <div class="card-header">
+                    <span class="card-number">11</span>
+                    <h2>Formación del equipo</h2>
+                </div>
+                <p>El ecologismo no sirve si solo lo aplican los jefes. Educar a los trabajadores es crucial; si la plantilla sabe cómo ahorrar energía o reciclar, se crea una verdadera cultura de sostenibilidad.</p>
+            </article>
+        </section>
+
+        <section class="full-screen-section" id="item-12">
+            <article class="card">
+                <div class="card-header">
+                    <span class="card-number">12</span>
+                    <h2>Leyes y Normativas</h2>
+                </div>
+                <p>Las leyes marcan la línea mínima obligatoria. Por su parte, los Sistemas de Gestión (SGA) son el impulso voluntario de la empresa para ir más allá de la ley y alcanzar la excelencia.</p>
+            </article>
+        </section>
+
+        <section class="full-screen-section" id="item-13">
+            <article class="card">
+                <div class="card-header">
+                    <span class="card-number">13</span>
+                    <h2>Buenas prácticas industriales</h2>
+                </div>
+                <p>Estrategias eficaces para optimizar la industria:</p>
+                <ul>
+                    <li><strong>Energía:</strong> Usar fuentes renovables.</li>
+                    <li><strong>Agua:</strong> Instalar sistemas de reutilización.</li>
+                    <li><strong>Residuos:</strong> Aplicar la economía circular (reciclar más).</li>
+                </ul>
+            </article>
+        </section>
+
+        <section class="full-screen-section" id="item-14">
+            <article class="card">
+                <div class="card-header">
+                    <span class="card-number">14</span>
+                    <h2>Acciones Digitales / Web</h2>
+                </div>
+                <p>Una empresa de software también puede ser verde:</p>
+                <ul>
+                    <li><strong>Green Hosting:</strong> Servidores con energía 100% renovable.</li>
+                    <li><strong>Reciclaje RAEE:</strong> Desechar ordenadores en plantas autorizadas.</li>
+                    <li><strong>Teletrabajo:</strong> Evitar desplazamientos contaminantes del equipo.</li>
+                </ul>
+            </article>
+        </section>
+    </main>
+
+    <section class="full-screen-section" id="conclusiones">
+        <div style="width: 100%; max-width: 1100px; margin: 0 auto;">
+            <h2 class="conclusions-title maximalist-font">EL VEREDICTO</h2>
+            <div class="conclusions-grid">
+                <div class="conclusion-card">
+                    <h3>Venta Estratégica</h3>
+                    <p>La sostenibilidad ya no es solo una regla legal que cumplir por obligación. Hoy en día, es una <strong>ventaja competitiva brutal</strong> que posiciona a las empresas como líderes en su sector y atrae a los mejores clientes.</p>
+                </div>
+                
+                <div class="conclusion-card">
+                    <h3>Impacto Real</h3>
+                    <p>Un Sistema de Gestión Ambiental (SGA) no solo salva ecosistemas. Al optimizar procesos, <strong>reduce drásticamente los gastos operativos</strong> y crea un equipo de trabajo orgulloso, motivado y responsable.</p>
+                </div>
+
+                <div class="conclusion-card">
+                    <h3>El Futuro</h3>
+                    <p>El camino hacia la industria ecológica no es una meta, es un entrenamiento diario. Es la única manera de garantizar que <strong>el desarrollo tecnológico y la naturaleza</strong> convivan sin destruirse mutuamente.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <p>Documentación creada para <span>SOSTENIBILIDAD EN LOS PROCESOS PRODUCTIVOS</span></p>
+        <p style="margin-top: 0.5rem; font-size: 1rem; opacity: 0.8;">© 2026 | Hiem Nain - DAW 1º</p>
+    </footer>
+
+    <a href="#indice" class="floating-btn" id="btn-flotante">
+        <span class="es-text">↑ ÍNDICE</span>
+    </a>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // Mostrar botón flotante solo cuando se pasa el índice
+            const btnFlotante = document.getElementById('btn-flotante');
+            const contenidoPrincipal = document.getElementById('contenido-principal');
+            
+            window.addEventListener('scroll', () => {
+                const contenidoTop = contenidoPrincipal.getBoundingClientRect().top;
+                if (contenidoTop < 100) {
+                    btnFlotante.classList.add('visible');
+                } else {
+                    btnFlotante.classList.remove('visible');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
